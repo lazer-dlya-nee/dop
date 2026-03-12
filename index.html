@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Заявка на ДОПы</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <!-- Подключаем красивый современный шрифт Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-titles">
+                <h1 id="pageTitle">Новая Заявка</h1>
+                <p id="pageSubtitle">План работ по доп.оборудованию</p>
+            </div>
+            
+            <!-- Незаметная кнопка для входа Админа -->
+            <button id="adminLoginBtn" class="admin-login-icon" title="Вход для администратора">
+                <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            </button>
+        </header>
+
+        <main class="content">
+            <!-- ЭКРАН МЕНЕДЖЕРА (Форма) -->
+            <div id="managerScreen" class="screen active">
+                <form id="requestForm" class="request-form">
+                
+                <div class="form-group">
+                    <label for="salonName">Автосалон</label>
+                    <select id="salonName" required>
+                        <option value="" disabled selected>Выберите автосалон...</option>
+                        <option value="lisa">ЛИСА Рулит</option>
+                        <option value="avtomir_balashiha">Автомир (Балашиха)</option>
+                        <option value="avtomir_irkutskaya">Автомир (Иркутская)</option>
+                        <option value="avtomir_dmitrovka">Автомир (Дмитровка)</option>
+                        <option value="avtomir_novoryazanka">Автомир (Новорязанка)</option>
+                        <option value="avtomir_krylatskoe">Автомир (Крылатское)</option>
+                        <option value="rolf_yasenevo">Рольф (Ясенево)</option>
+                        <option value="carplus_gudzon">CAR+ (Гудзон)</option>
+                        <option value="sim">СИМ</option>
+                        <option value="other">Другой</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="managerName">Менеджер (ФИО)</label>
+                    <input type="text" id="managerName" placeholder="Например: Иванов Иван" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="carModel">Марка и модель авто</label>
+                    <input type="text" id="carModel" placeholder="Например: Haval F7" required autocomplete="off">
+                </div>
+
+                    <div class="input-group">
+                        <label for="comment">Что нужно установить?</label>
+                        <textarea id="comment" rows="4" placeholder="Например: Установка сигнализации с автозапуском, тонировка задней полусферы..." required></textarea>
+                        
+                        <!-- Быстрые теги (примеры) -->
+                        <div class="quick-tags" id="quickTags">
+                            <span class="quick-tag">подогрев руля</span>
+                            <span class="quick-tag">подогрев передних сидений</span>
+                            <span class="quick-tag">подогрев зеркал</span>
+                        </div>
+                    </div>
+
+                <!-- Блок для ссылки на Telegram (скрыт по умолчанию) -->
+                <div id="telegramContainer" class="telegram-container hidden">
+                    <p class="telegram-text">Сложный вопрос или много деталей?</p>
+                    <a href="#" id="telegramBtn" class="telegram-btn" target="_blank">
+                        <!-- Иконка Telegram -->
+                        <svg viewBox="0 0 24 24" class="tg-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.18-.08-.05-.19-.02-.27 0-.11.03-1.87 1.18-5.28 3.45-.5.34-.95.51-1.35.5-.44-.01-1.29-.25-1.92-.45-.77-.24-1.38-.37-1.32-.78.03-.22.34-.44.93-.68 3.65-1.58 6.09-2.63 7.33-3.14 3.48-1.45 4.2-1.7 4.67-1.71.1 0 .34.02.47.11.11.08.14.19.16.27.01.07.02.16.01.24z"/></svg>
+                        Перейти в чат салона
+                    </a>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Отправить заявку
+                </button>
+                </form>
+
+                <!-- БЛОК: Мои недавние заявки (для менеджера) -->
+                <div id="managerHistoryContainer" class="manager-history hidden">
+                    <h3 class="history-title">Мои недавние заявки</h3>
+                    <div class="requests-list" id="managerHistoryList">
+                        <!-- Сюда динамически добавляются заявки из localStorage -->
+                    </div>
+                </div>
+
+            </div><!-- Конец экрана менеджера -->
+
+            <!-- ЭКРАН ВХОДА ДЛЯ АДМИНА -->
+            <div id="loginScreen" class="screen">
+                <div class="login-container">
+                    <h2>Вход в панель</h2>
+                    <p class="login-subtitle">Только для администраторов</p>
+                    <form id="loginForm" class="request-form">
+                        <div class="form-group">
+                            <label for="adminEmail">Email</label>
+                            <input type="email" id="adminEmail" placeholder="admin@example.com" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="adminPassword">Пароль</label>
+                            <input type="password" id="adminPassword" placeholder="••••••••" required autocomplete="current-password">
+                        </div>
+                        <p id="loginError" class="login-error hidden">Неверный email или пароль</p>
+                        <button type="submit" class="submit-btn login-submit-btn">
+                            Войти
+                        </button>
+                        <button type="button" id="cancelLoginBtn" class="action-btn cancel-btn" style="margin-top: 10px; width: 100%;">
+                            Отмена
+                        </button>
+                    </form>
+                </div>
+            </div><!-- Конец экрана входа -->
+
+            <!-- ЭКРАН АДМИНА (Список заявок) -->
+            <div id="adminScreen" class="screen">
+                <div class="requests-list" id="requestsList">
+                    
+                    <!-- Карточка заявки (пример 1) -->
+                    <div class="request-card new-request">
+                        <div class="card-header">
+                            <span class="salon-badge mr-rolf">Рольф (Ясенево)</span>
+                            <span class="time-badge">Сегодня, 10:45</span>
+                        </div>
+                        <h3 class="car-title">Haval F7, белый</h3>
+                        <p class="manager-info">От: Иванов И. (т. 8900-123-45)</p>
+                        
+                        <div class="tasks-preview">
+                            <span class="task-tag">Сигнализация</span>
+                            <span class="task-tag">Сетка</span>
+                            <span class="task-tag">Антикор</span>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="action-btn accept-btn">Принять в работу</button>
+                            <button class="action-btn chat-btn">💬 Чат (1)</button>
+                        </div>
+                    </div>
+
+                    <!-- Карточка заявки (пример 2) -->
+                    <div class="request-card accepted-request">
+                        <div class="card-header">
+                            <span class="salon-badge mr-lisa">ЛИСА Рулит</span>
+                            <span class="time-badge">Вчера, 18:20</span>
+                        </div>
+                        <h3 class="car-title">Geely Monjaro, черный</h3>
+                        <p class="manager-info">От: Петрова А.</p>
+                        
+                        <div class="tasks-preview">
+                            <span class="task-tag">Тонировка</span>
+                            <span class="task-tag">Броня капота</span>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <div class="status-indicator">В работе</div>
+                            <button class="action-btn done-btn">✅ Завершить</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div><!-- Конец экрана админа -->
+
+        </main>
+    </div>
+    
+    <!-- Подключаем Firebase (версия Compat для работы без сервера) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    
+    <!-- Наш скрипт -->
+    <script src="app.js?v=2"></script>
+</body>
+</html>

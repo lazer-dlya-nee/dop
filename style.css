@@ -1,0 +1,531 @@
+/* Основные настройки (цвета) */
+:root {
+    --bg-color: #121212; /* Очень темный, почти черный фон */
+    --card-bg: #1e1e1e; /* Чуть светлее для карточек/инпутов */
+    --accent-color: #00f2fe; /* Яркий неоновый синий/голубой */
+    --accent-hover: #4facfe;
+    --text-primary: #ffffff; /* Белый текст */
+    --text-secondary: #a0a0a0; /* Серый текст для подписей */
+    --border-color: #333333;
+    --error-color: #ff4b4b;
+}
+
+/* Сброс стандартных отступов браузера */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Утилита для скрытия любых элементов */
+.hidden {
+    display: none !important;
+}
+
+/* Общие настройки страницы */
+body {
+    font-family: 'Inter', sans-serif; /* Наш красивый шрифт */
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased; /* Делает шрифты более гладкими на телефонах */
+}
+
+/* Контейнер приложения (чтобы на компьютере он тоже выглядел как телефон) */
+.app-container {
+    max-width: 480px; 
+    margin: 0 auto;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Шапка приложения */
+.header {
+    padding: 24px 20px;
+    background: linear-gradient(180deg, rgba(30,30,30,1) 0%, rgba(18,18,18,0) 100%);
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    /* Делаем текст с градиентом - выглядит очень дорого! */
+    background: linear-gradient(to right, var(--accent-color), var(--accent-hover));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Основной контент */
+.content {
+    flex: 1;
+    padding: 0 20px 30px;
+}
+
+.request-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Отступы между блоками */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Отступ от надписи до поля ввода */
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* Стили для текстовых полей и выпадающих списков */
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    color: var(--text-primary);
+    font-size: 16px; /* 16px нужен, чтобы iOS не приближал экран при вводе! */
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+/* Изменяем цвет стрелочки в select и цвет placeholder-а в нем */
+select {
+    appearance: none; /* Убираем стандартную стрелку браузера */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23a0a0a0%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); /* кастомная светлая стрелочка */
+    background-repeat: no-repeat;
+    background-position: right 16px top 50%;
+    background-size: 12px auto;
+    padding-right: 40px; /* освобождаем место под стрелку */
+}
+select:required:invalid {
+    color: var(--text-secondary); /* Цвет текста, когда выбран placeholder */
+}
+option {
+    background-color: var(--bg-color); /* Темный фон для списка опций */
+    color: var(--text-primary);
+}
+
+/* Эффект при нажатии на текстовое поле */
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(0, 242, 254, 0.2); /* Красивое свечение вокруг */
+}
+
+textarea {
+    resize: vertical; /* Разрешаем тянуть поле только вниз */
+}
+
+/* Быстрые теги-примеры */
+.quick-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.quick-tag {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quick-tag:hover {
+    background-color: rgba(0, 242, 254, 0.1);
+    color: var(--accent-color);
+    border-color: rgba(0, 242, 254, 0.3);
+}
+
+/* --- Кнопка Telegram (Резервная связь) --- */
+.telegram-container {
+    background-color: rgba(42, 171, 238, 0.05); /* Легкий голубой фон */
+    border: 1px solid rgba(42, 171, 238, 0.2);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+.telegram-container.hidden {
+    display: none;
+}
+
+.telegram-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.telegram-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #2AABEE; /* Фирменный цвет Telegram */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.telegram-btn:hover {
+    background-color: #229ED9;
+}
+
+.tg-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* --- Главная кнопка Отправить --- */
+.submit-btn {
+    margin-top: 10px;
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+    color: #000; /* Черный текст на светящемся голубом фоне читается лучше */
+    border: none;
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3); /* Тень кнопки для объема */
+}
+
+/* Анимация при нажатии/наведении */
+.submit-btn:hover {
+    transform: translateY(-2px); /* Чуть приподнимаем */
+    box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0); /* Опускаем при клике */
+}
+
+/* =========================================
+   ДОБАВЛЕННЫЕ СТИЛИ ДЛЯ ЭКРАНА АДМИНА
+   ========================================= */
+
+/* Шапка с кнопкой переключения */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-titles {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Иконка замка в шапке (для входа в админку) */
+.admin-login-icon {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    fill: var(--text-secondary);
+    transition: all 0.3s ease;
+    width: 40px;
+    height: 40px;
+}
+
+.admin-login-icon:hover {
+    background-color: rgba(255,255,255,0.05);
+    fill: var(--accent-color);
+}
+
+.admin-login-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Кнопка выхода из админки */
+.logout-btn {
+    background: rgba(255, 75, 75, 0.1);
+    border: 1px solid rgba(255, 75, 75, 0.3);
+    color: #ff4b4b;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 75, 75, 0.2);
+}
+
+/* Механика переключения экранов */
+.screen {
+    display: none; /* Скрыто по умолчанию */
+    animation: fadeIn 0.3s ease-in-out;
+}
+.screen.active {
+    display: block; /* Показываем активный */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Карточки заявок */
+.requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.request-card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Полоска слева у новых заявок (привлекает внимание) */
+.new-request::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+/* Если заявка уже в работе - другой цвет */
+.accepted-request::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background-color: #4CAF50; /* Зеленый */
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.salon-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: #333;
+    color: #fff;
+}
+/* Цвета для разных салонов (можно добавлять) */
+.mr-rolf { background-color: rgba(255, 107, 107, 0.2); color: #ff6b6b; }
+.mr-lisa { background-color: rgba(255, 159, 67, 0.2); color: #ff9f43; }
+
+.time-badge {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.car-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.manager-info {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+/* Теги работ (допов) */
+.tasks-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.task-tag {
+    font-size: 12px;
+    background-color: rgba(255,255,255, 0.05);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255, 0.1);
+}
+
+/* Кнопки действий в карточке админа */
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 16px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+}
+
+.accept-btn {
+    background-color: rgba(0, 242, 254, 0.1);
+    color: var(--accent-color);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+}
+.accept-btn:hover { background-color: rgba(0, 242, 254, 0.2); }
+
+.chat-btn {
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid var(--border-color);
+}
+.chat-btn:hover { background-color: rgba(255,255,255, 0.05); }
+
+.done-btn {
+    background-color: rgba(0, 230, 118, 0.1);
+    color: #00e676;
+    border-color: rgba(0, 230, 118, 0.2);
+}
+
+/* --- История заявок менеджера --- */
+.manager-history {
+    margin-top: 32px;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 24px;
+}
+
+.history-title {
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* Статусы в плашках менеджера */
+.status-new { background-color: rgba(255, 159, 67, 0.2) !important; color: #ff9f43 !important; }
+.status-accepted { background-color: rgba(0, 242, 254, 0.2) !important; color: var(--accent-color) !important; }
+.status-done { background-color: rgba(0, 230, 118, 0.2) !important; color: #00e676 !important; }
+.status-cancelled { background-color: rgba(255, 75, 75, 0.2) !important; color: #ff4b4b !important; }
+
+.cancel-request-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 75, 75, 0.3);
+    color: #ff4b4b;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 10px;
+}
+.cancel-request-btn:hover {
+    background: rgba(255, 75, 75, 0.1);
+}
+
+.hide-history-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 10px;
+}
+.hide-history-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Стили для Экрана Входа --- */
+.login-container {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 5px;
+    font-size: 22px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.login-error {
+    color: var(--error-color);
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-submit-btn {
+    margin-top: 10px;
+}
+
+.status-indicator {
+    display: flex;
+    color: #4CAF50;
+    font-weight: 600;
+    width: 50%;
+}
+
